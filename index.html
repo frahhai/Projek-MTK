@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Candidate Selector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <h2>Tambah Kandidat</h2>
+                <form id="candidateForm">
+                    <div class="form-group">
+                        <label for="nama">Nama</label>
+                        <input type="text" id="nama" placeholder="Masukkan nama" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tes">Tes: <span id="tesValue">80</span></label>
+                        <input type="range" id="tes" min="0" max="100" value="80">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interview">Interview: <span id="interviewValue">80</span></label>
+                        <input type="range" id="interview" min="0" max="100" value="80">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pengalaman">Pengalaman (tahun)</label>
+                        <input type="number" id="pengalaman" min="0" max="50" value="2">
+                    </div>
+                    
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="sertifikat" checked>
+                        <label for="sertifikat">Sertifikat</label>
+                    </div>
+                    
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="python" checked>
+                        <label for="python">Python</label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Tambah</button>
+                </form>
+                
+                <hr>
+                
+                <h2>Kelola</h2>
+                <div class="form-group">
+                    <label for="deleteSelect">Hapus kandidat</label>
+                    <select id="deleteSelect">
+                        <option value="">-- Pilih --</option>
+                    </select>
+                </div>
+                <button id="deleteBtn" class="btn btn-danger">Hapus</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <div class="brand">
+                        <span class="icon"></span>
+                        <h1>Pemilihan Kandidat Sederhana</h1>
+                    </div>
+                    <p class="subtitle">Pendukung keputusan seleksi kandidat — cepat, transparan, dan profesional</p>
+                </div>
+            </header>
+
+            <!-- Content Wrapper -->
+            <div class="content">
+                <!-- Leaderboard Section -->
+                <section class="card leaderboard">
+                    <h2>Papan Peringkat</h2>
+                    <div class="table-responsive">
+                        <table id="leaderboardTable">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama</th>
+                                    <th>Tes</th>
+                                    <th>Interview</th>
+                                    <th>Pengalaman</th>
+                                    <th>Skor</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data akan diisi oleh JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Summary Section -->
+                <section class="summary">
+                    <div class="card metric-card">
+                        <div class="metric-value" id="totalKandidat">5</div>
+                        <div class="metric-label">Total Kandidat</div>
+                    </div>
+                    <div class="card metric-card success">
+                        <div class="metric-value" id="lolos">4</div>
+                        <div class="metric-label">Lolos</div>
+                    </div>
+                    <div class="card metric-card danger">
+                        <div class="metric-value" id="tidakLolos">1</div>
+                        <div class="metric-label">Tidak Lolos</div>
+                    </div>
+                </section>
+
+                <!-- Analytics Section -->
+                <section class="card analytics">
+                    <h2>Detail Analitik</h2>
+                    <div class="analytics-content">
+                        <div class="stats-table">
+                            <h3>Statistik Singkat</h3>
+                            <table id="statsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Metrik</th>
+                                        <th>Mean</th>
+                                        <th>Std Dev</th>
+                                        <th>Min</th>
+                                        <th>Max</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Data akan diisi oleh JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <h3>Distribusi Skor</h3>
+                            <canvas id="scoreChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Concepts Section -->
+                <section class="card concepts">
+                    <h2>Konsep & Formula</h2>
+                    <div class="concepts-content">
+                        <div class="concept-box">
+                            <h3>Logika Kelulusan</h3>
+                            <p><strong>Lolos = (Tes > 80) ∧ (Interview > 75) ∧ Python ∧ Sertifikat</strong></p>
+                            <p>Kandidat akan lolos jika memenuhi SEMUA kriteria berikut:</p>
+                            <ul>
+                                <li>Nilai Tes lebih dari 80</li>
+                                <li>Nilai Interview lebih dari 75</li>
+                                <li>Memiliki keahlian Python</li>
+                                <li>Memiliki Sertifikat</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="concept-box">
+                            <h3>Perhitungan Skor</h3>
+                            <p><strong>Skor = (Tes × 0.4) + (Interview × 0.4) + (Pengalaman × 2)</strong></p>
+                            <p>Skor dihitung dengan pembobotan:</p>
+                            <ul>
+                                <li>Tes: 40% dari skor</li>
+                                <li>Interview: 40% dari skor</li>
+                                <li>Pengalaman: 20% dari skor</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
